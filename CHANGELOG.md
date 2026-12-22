@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Dictionaries for 25 locales besides `en_US`, machine-translated.
 - The whole of each source instead of a selection: 4,157 glyphs in `material-symbols-outlined`, 4,157 in
   `material-symbols-filled` and 2,199 in `lucide`.
 - `Api\IconCatalogueInterface` (`@api`): the sets a person may choose an icon from, and the icons of a set found by words
