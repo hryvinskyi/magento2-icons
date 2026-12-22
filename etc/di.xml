@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Hryvinskyi\Icons\Api\IconSetPoolInterface" type="Hryvinskyi\Icons\Model\IconSetPool"/>
+    <preference for="Hryvinskyi\Icons\Api\SvgIconRendererInterface" type="Hryvinskyi\Icons\Model\SvgIconRenderer"/>
+    <preference for="Hryvinskyi\Icons\Api\PageGlyphsInterface" type="Hryvinskyi\Icons\Model\PageGlyphs"/>
+    <preference for="Hryvinskyi\Icons\Model\GlyphFileReaderInterface" type="Hryvinskyi\Icons\Model\GlyphFileReader"/>
+    <preference for="Hryvinskyi\Icons\Model\IconNamesReaderInterface" type="Hryvinskyi\Icons\Model\IconNamesReader"/>
+    <preference for="Hryvinskyi\Icons\Model\ModuleJsonReaderInterface" type="Hryvinskyi\Icons\Model\ModuleJsonReader"/>
+    <preference for="Hryvinskyi\Icons\Api\IconCatalogueInterface" type="Hryvinskyi\Icons\Model\IconCatalogue"/>
+    <preference for="Hryvinskyi\Icons\Api\Data\IconSearchResultInterface" type="Hryvinskyi\Icons\Model\Data\IconSearchResult"/>
+
+    <type name="Hryvinskyi\Icons\Model\ModuleJsonReader">
+        <arguments>
+            <argument name="components" xsi:type="object">Magento\Framework\Component\ComponentRegistrar</argument>
+            <argument name="files" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
+            <argument name="json" xsi:type="object">Magento\Framework\Serialize\Serializer\Json</argument>
+        </arguments>
+    </type>
+
+    <!-- A file id with {initial} stands for one file per first character of a glyph's name; a set reads only the file
+         the asked name is in. Another module adds glyphs to a set with an item of its own in the set's files argument,
+         and a set with an item in the pool. -->
+    <virtualType name="Hryvinskyi\Icons\Model\Set\MaterialSymbolsOutlined" type="Hryvinskyi\Icons\Model\IconSet">
+        <arguments>
+            <argument name="code" xsi:type="string">material-symbols-outlined</argument>
+            <argument name="viewBox" xsi:type="string">0 -960 960 960</argument>
+            <argument name="attributes" xsi:type="array">
+                <item name="width" xsi:type="string">24</item>
+                <item name="height" xsi:type="string">24</item>
+                <item name="fill" xsi:type="string">currentColor</item>
+            </argument>
+            <argument name="files" xsi:type="array">
+                <item name="icons" xsi:type="string">Hryvinskyi_Icons::data/material-symbols-outlined/{initial}.json</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Hryvinskyi\Icons\Model\Set\MaterialSymbolsFilled" type="Hryvinskyi\Icons\Model\IconSet">
+        <arguments>
+            <argument name="code" xsi:type="string">material-symbols-filled</argument>
+            <argument name="viewBox" xsi:type="string">0 -960 960 960</argument>
+            <argument name="attributes" xsi:type="array">
+                <item name="width" xsi:type="string">24</item>
+                <item name="height" xsi:type="string">24</item>
+                <item name="fill" xsi:type="string">currentColor</item>
+            </argument>
+            <argument name="files" xsi:type="array">
+                <item name="icons" xsi:type="string">Hryvinskyi_Icons::data/material-symbols-filled/{initial}.json</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Hryvinskyi\Icons\Model\Set\Lucide" type="Hryvinskyi\Icons\Model\IconSet">
+        <arguments>
+            <argument name="code" xsi:type="string">lucide</argument>
+            <argument name="viewBox" xsi:type="string">0 0 24 24</argument>
+            <argument name="attributes" xsi:type="array">
+                <item name="width" xsi:type="string">24</item>
+                <item name="height" xsi:type="string">24</item>
+                <item name="fill" xsi:type="string">none</item>
+                <item name="stroke" xsi:type="string">currentColor</item>
+                <item name="stroke-width" xsi:type="string">2</item>
+                <item name="stroke-linecap" xsi:type="string">round</item>
+                <item name="stroke-linejoin" xsi:type="string">round</item>
+            </argument>
+            <argument name="files" xsi:type="array">
+                <item name="icons" xsi:type="string">Hryvinskyi_Icons::data/lucide/{initial}.json</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Hryvinskyi\Icons\Model\IconSetPool">
+        <arguments>
+            <argument name="sets" xsi:type="array">
+                <item name="material-symbols-outlined" xsi:type="object">Hryvinskyi\Icons\Model\Set\MaterialSymbolsOutlined</item>
+                <item name="material-symbols-filled" xsi:type="object">Hryvinskyi\Icons\Model\Set\MaterialSymbolsFilled</item>
+                <item name="lucide" xsi:type="object">Hryvinskyi\Icons\Model\Set\Lucide</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- The sets a person may choose an icon from, in the order a screen offers them; a set without an item here is not
+         offered. Another module makes the glyphs it adds to a set findable with a names file of its own in that offered
+         set's files argument, and offers a set with an item in the catalogue. -->
+    <virtualType name="Hryvinskyi\Icons\Model\Offered\MaterialSymbolsOutlined" type="Hryvinskyi\Icons\Model\OfferedIconSet">
+        <arguments>
+            <argument name="label" xsi:type="string" translate="true">Material Symbols</argument>
+            <argument name="files" xsi:type="array">
+                <item name="icons" xsi:type="string">Hryvinskyi_Icons::data/material-symbols-outlined/names.json</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Hryvinskyi\Icons\Model\Offered\MaterialSymbolsFilled" type="Hryvinskyi\Icons\Model\OfferedIconSet">
+        <arguments>
+            <argument name="label" xsi:type="string" translate="true">Material Symbols, filled</argument>
+            <argument name="files" xsi:type="array">
+                <item name="icons" xsi:type="string">Hryvinskyi_Icons::data/material-symbols-filled/names.json</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Hryvinskyi\Icons\Model\Offered\Lucide" type="Hryvinskyi\Icons\Model\OfferedIconSet">
+        <arguments>
+            <argument name="label" xsi:type="string" translate="true">Lucide</argument>
+            <argument name="files" xsi:type="array">
+                <item name="icons" xsi:type="string">Hryvinskyi_Icons::data/lucide/names.json</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <type name="Hryvinskyi\Icons\Model\IconCatalogue">
+        <arguments>
+            <argument name="sets" xsi:type="array">
+                <item name="material-symbols-outlined" xsi:type="object">Hryvinskyi\Icons\Model\Offered\MaterialSymbolsOutlined</item>
+                <item name="material-symbols-filled" xsi:type="object">Hryvinskyi\Icons\Model\Offered\MaterialSymbolsFilled</item>
+                <item name="lucide" xsi:type="object">Hryvinskyi\Icons\Model\Offered\Lucide</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

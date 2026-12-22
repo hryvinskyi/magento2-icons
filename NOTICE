@@ -1,0 +1,18 @@
+Hryvinskyi Icons
+Copyright (c) 2026 Volodymyr Hryvinskyi. The module's code is released under the MIT licence (LICENSE).
+
+The glyph data in data/ is generated from the drawings of two icon sets. Only their path data is kept, and a
+drawing made in another view box than its set's is moved and scaled into that one; the glyphs are not otherwise
+changed. Their own licences apply to that data:
+
+data/material-symbols-outlined/, data/material-symbols-filled/
+    Material Symbols by Google, from https://github.com/google/material-design-icons at the commit
+    10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7.
+    Licensed under the Apache License, Version 2.0: licenses/material-symbols.LICENSE
+
+data/lucide/
+    Lucide, from the npm package lucide-static, version 1.94.0.
+    Copyright (c) 2026 Lucide Icons and Contributors. Licensed under the ISC License; the icons Lucide derives
+    from the Feather project are also under the MIT License, Copyright (c) 2013-present Cole Bemis.
+    Both texts: licenses/lucide.LICENSE
+    https://lucide.dev

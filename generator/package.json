@@ -1,0 +1,20 @@
+{
+    "name": "@hryvinskyi/icons-generator",
+    "description": "Turns the icon sets the manifest pins, whole, into the module's glyph data files (data/<set>/*.json), and checks that the committed data is what they generate.",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=22.18"
+    },
+    "scripts": {
+        "generate": "node scripts/generate.ts",
+        "pin": "node scripts/pin.ts",
+        "verify-data": "node scripts/verify-data.ts",
+        "test": "node --test 'src/**/*.test.ts' 'scripts/**/*.test.ts'",
+        "check": "tsc --noEmit -p tsconfig.json"
+    },
+    "devDependencies": {
+        "@types/node": "26.6.3",
+        "typescript": "7.0.2"
+    }
+}

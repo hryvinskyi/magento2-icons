@@ -1,0 +1,84 @@
+{
+    "sets": [
+        {
+            "code": "material-symbols-outlined",
+            "licence": "Apache-2.0",
+            "viewBox": "0 -960 960 960",
+            "source": {
+                "kind": "github-directory",
+                "repository": "google/material-design-icons",
+                "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+                "directory": "symbols/web",
+                "file": "{name}/materialsymbolsoutlined/{name}_20px.svg",
+                "files": {
+                    "label": "{name}/materialsymbolsoutlined/{name}_24px.svg"
+                },
+                "otherBoxes": [
+                    "0 96 960 960",
+                    "0 0 20 20"
+                ]
+            },
+            "sha256": "ae36149b5bf6d086a8ea4ed103174d8a187d79296291b196c90ac2fbd7f17c06",
+            "aliases": {
+                "local_offer": "sell",
+                "remove_circle": "do_not_disturb_on"
+            }
+        },
+        {
+            "code": "material-symbols-filled",
+            "licence": "Apache-2.0",
+            "viewBox": "0 -960 960 960",
+            "source": {
+                "kind": "github-directory",
+                "repository": "google/material-design-icons",
+                "commit": "10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7",
+                "directory": "symbols/web",
+                "file": "{name}/materialsymbolsoutlined/{name}_fill1_20px.svg",
+                "files": {
+                    "label": "{name}/materialsymbolsoutlined/{name}_fill1_24px.svg"
+                },
+                "otherBoxes": [
+                    "0 96 960 960",
+                    "0 0 20 20"
+                ]
+            },
+            "sha256": "7841597e9f522ac3575a08528c441a05ce0c24ebbe5ba8c307a2d13a2e940052",
+            "aliases": {
+                "local_offer": "sell",
+                "remove_circle": "do_not_disturb_on"
+            }
+        },
+        {
+            "code": "lucide",
+            "licence": "ISC",
+            "viewBox": "0 0 24 24",
+            "source": {
+                "kind": "npm-icon-nodes",
+                "package": "lucide-static",
+                "version": "1.94.0",
+                "drawings": "icon-nodes.json",
+                "tags": "tags.json"
+            },
+            "sha256": "e2342e4e635492f508e02a7602db5c5600b85830122b947ddc1a7b8ee02bef74",
+            "aliases": {
+                "add": "plus",
+                "auto_awesome": "sparkles",
+                "badge-alert": "badge-exclamation-point",
+                "eco": "leaf",
+                "favorite": "heart",
+                "handyman": "wrench",
+                "home": "house",
+                "local_offer": "tag",
+                "local_shipping": "truck",
+                "menu_book": "book-open",
+                "new_releases": "badge-exclamation-point",
+                "redeem": "gift",
+                "sell": "tags",
+                "shopping_bag": "shopping-bag",
+                "storefront": "store",
+                "support_agent": "headset",
+                "travel_explore": "earth"
+            }
+        }
+    ]
+}

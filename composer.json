@@ -1,0 +1,26 @@
+{
+    "name": "hryvinskyi/magento2-icons",
+    "description": "Icon sets for Magento 2 shared by every module: Material Symbols (outlined and filled) and Lucide as generated glyph data, a pool other modules add sets and glyphs to, server-rendered SVG, the glyphs a page declares, printed once for its browser code, and a catalogue a person searches for an icon.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT AND Apache-2.0 AND ISC",
+    "authors": [
+        {
+            "name": "Volodymyr Hryvinskyi",
+            "email": "volodymyr@hryvinskyi.com"
+        }
+    ],
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "*",
+        "psr/log": "^2 || ^3"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Hryvinskyi\\Icons\\": ""
+        }
+    }
+}

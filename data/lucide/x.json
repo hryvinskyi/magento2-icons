@@ -1,0 +1,8 @@
+{
+    "source": {"from": "npm:lucide-static@1.94.0", "licence": "ISC"},
+    "glyphs": {
+        "x": ["M18 6 6 18", "m6 6 12 12"],
+        "x-line-top": ["M18 4H6", "M18 8 6 20", "m6 8 12 12"]
+    },
+    "aliases": {}
+}
